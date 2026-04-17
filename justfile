@@ -54,3 +54,8 @@ release:
     git push origin main
     
     echo "Released version $NEW_VERSION successfully!"
+    # Commit version bump
+    git add -A
+    git commit -m "chore: align lock file"
+    # Push to origin
+    git push origin main
