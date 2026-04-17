@@ -13,7 +13,7 @@ dependencies = [
 
 [[package]]
 name = "migs"
-version = "0.1.4"
+version = "0.1.5"
 dependencies = [
  "inventory",
  "migs-macro",
@@ -21,7 +21,7 @@ dependencies = [
 
 [[package]]
 name = "migs-macro"
-version = "0.1.4"
+version = "0.1.5"
 dependencies = [
  "proc-macro2",
  "quote",
