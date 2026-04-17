@@ -46,9 +46,9 @@ release:
     git add -A
     git commit -m "Bump version to $NEW_VERSION"
     
-    # Publish crates
-    cargo publish --manifest-path migs-macro/Cargo.toml
-    cargo publish --manifest-path Cargo.toml
+    # Publish crates (with --allow-dirty to handle any generated files like Cargo.lock)
+    cargo publish --manifest-path migs-macro/Cargo.toml --allow-dirty
+    cargo publish --manifest-path Cargo.toml --allow-dirty
     
     # Push to origin
     git push origin main
