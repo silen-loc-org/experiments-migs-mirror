@@ -6,7 +6,7 @@ description = "A SQL migration script collection library with compile-time regis
 license = "MIT"
 
 [dependencies]
-migs-macro = { path = "migs-macro" }
+migs-macro = { path = "migs-macro", version = "0.1.0" }
 inventory = "0.3"
 
 [dev-dependencies]
