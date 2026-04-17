@@ -1,12 +1,12 @@
 [package]
 name = "migs"
-version = "0.1.1"
+version = "0.1.2"
 edition = "2024"
 description = "A SQL migration script collection library with compile-time registration"
 license = "MIT"
 
 [dependencies]
-migs-macro = { path = "migs-macro", version = "0.1.1" }
+migs-macro = { path = "migs-macro", version = "0.1.2" }
 inventory = "0.3"
 
 [dev-dependencies]
