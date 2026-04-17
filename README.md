@@ -42,6 +42,6 @@ This project is licensed under a **Non-Commercial License with Author Exceptions
 
 - **Non-commercial use** is freely permitted (personal, educational, research, etc.)
 - **Commercial use** requires explicit permission from the author (Silen Locatelli)
-- See [LICENSE](./LICENSE) for full terms
+- See [LICENSE.md](./LICENSE.md) for full terms
 
 To request a commercial use license or exception, please contact the author through the repository.
