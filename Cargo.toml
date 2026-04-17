@@ -2,6 +2,8 @@
 name = "migs"
 version = "0.1.0"
 edition = "2024"
+description = "A SQL migration script collection library with compile-time registration"
+license = "MIT"
 
 [dependencies]
 migs-macro = { path = "migs-macro" }
