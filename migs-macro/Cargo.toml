@@ -1,9 +1,9 @@
 [package]
 name = "migs-macro"
-version = "0.1.4"
+version = "0.1.5"
 edition = "2024"
 description = "Proc-macro crate for migs - provides migs! and collect! macros for SQL migration script registration"
-license = "MIT"
+license = "LicenseRef-NC-AE"
 homepage = "https://fig.silenlocatelli.ch/silen/migs"
 repository = "https://fig.silenlocatelli.ch/silen/migs"
 

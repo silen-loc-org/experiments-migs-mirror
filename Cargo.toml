@@ -1,14 +1,14 @@
 [package]
 name = "migs"
-version = "0.1.4"
+version = "0.1.5"
 edition = "2024"
 description = "A SQL migration script collection library with compile-time registration"
-license = "MIT"
+license = "LicenseRef-NC-AE"
 homepage = "https://fig.silenlocatelli.ch/silen/migs"
 repository = "https://fig.silenlocatelli.ch/silen/migs"
 
 [dependencies]
-migs-macro = { path = "migs-macro", version = "0.1.4" }
+migs-macro = { path = "migs-macro", version = "0.1.5" }
 inventory = "0.3"
 
 [dev-dependencies]
