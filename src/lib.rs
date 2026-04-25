@@ -14,6 +14,10 @@
 //! // Register inline SQL with explicit scope
 //! migs!(sql = "CREATE TABLE {{name}} (id INT)", scope = "create");
 //!
+//! // Register SQL with explicit scope and order
+//! // Note: Duplicate orders within the same scope will cause a compile error
+//! migs!(sql = "CREATE INDEX idx_users ON users(id)", scope = "create", order = 1);
+//!
 //! // Collect all registered scripts
 //! let all_scripts: Vec<&Migs> = collect!();
 //! ```
@@ -33,6 +37,8 @@ pub struct Migs {
     pub source: &'static str,
     /// The SQL content with optional {{template}} placeholders
     pub content: &'static str,
+    /// The execution order of this migration within its scope (None = auto-assigned)
+    pub order: Option<u32>,
 }
 
 // Register Migs with inventory for collection
@@ -48,9 +54,11 @@ mod tests {
             scope: "test",
             source: "<inline>",
             content: "SELECT 1",
+            order: Some(1),
         };
         assert_eq!(migs.scope, "test");
         assert_eq!(migs.source, "<inline>");
         assert_eq!(migs.content, "SELECT 1");
+        assert_eq!(migs.order, Some(1));
     }
 }

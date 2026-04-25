@@ -2,19 +2,30 @@
 
 use migs::{collect, migs, Migs};
 
-// Register some test migrations with explicit scope
-migs!(path = "tests/migrations/001_init.sql", scope = "init");
-migs!(path = "tests/migrations/002_indexes.sql", scope = "indexes");
+// Register some test migrations with explicit scope and order
+migs!(
+    path = "tests/migrations/001_init.sql",
+    scope = "init",
+    order = 1
+);
+migs!(
+    path = "tests/migrations/002_indexes.sql",
+    scope = "indexes",
+    order = 1
+);
 migs!(
     sql = "INSERT INTO {{table}} (name) VALUES ('test')",
-    scope = "seed"
+    scope = "seed",
+    order = 1
 );
 migs!(
     sql = "UPDATE {{table}} SET name = 'updated' WHERE id = {{id}}",
-    scope = "update"
+    scope = "update",
+    order = 1
 );
 
 // Register some test migrations WITHOUT scope (should default to "init")
+// and WITHOUT order (should be None)
 migs!(path = "tests/migrations/001_init.sql");
 migs!(sql = "SELECT 1 FROM {{table}}");
 
@@ -130,5 +141,68 @@ fn test_default_scope_script_has_placeholder() {
     assert!(
         default_sql_script.content.contains("{{table}}"),
         "Should have placeholder"
+    );
+}
+
+#[test]
+fn test_scripts_have_orders() {
+    let scripts: Vec<&Migs> = collect!();
+
+    // Find scripts with explicit orders
+    let ordered_scripts: Vec<_> = scripts.iter().filter(|s| s.order.is_some()).collect();
+    assert_eq!(
+        ordered_scripts.len(),
+        4,
+        "Should have 4 scripts with explicit orders"
+    );
+
+    // Verify the orders are correct
+    let init_script = scripts
+        .iter()
+        .find(|s| {
+            s.scope == "init" && s.source == "tests/migrations/001_init.sql" && s.order == Some(1)
+        })
+        .expect("Should find init script with order 1");
+    assert_eq!(init_script.order, Some(1));
+
+    let indexes_script = scripts
+        .iter()
+        .find(|s| s.scope == "indexes" && s.order == Some(1))
+        .expect("Should find indexes script with order 1");
+    assert_eq!(indexes_script.order, Some(1));
+}
+
+#[test]
+fn test_scripts_without_order_have_none() {
+    let scripts: Vec<&Migs> = collect!();
+
+    // Find scripts without explicit order - they should have order: None
+    let unordered_scripts: Vec<_> = scripts.iter().filter(|s| s.order.is_none()).collect();
+    assert_eq!(
+        unordered_scripts.len(),
+        2,
+        "Should have 2 scripts without explicit orders"
+    );
+}
+
+#[test]
+fn test_same_order_different_scopes_allowed() {
+    let scripts: Vec<&Migs> = collect!();
+
+    // Multiple scopes can use the same order number
+    let order_1_scripts: Vec<_> = scripts.iter().filter(|s| s.order == Some(1)).collect();
+    assert_eq!(
+        order_1_scripts.len(),
+        4,
+        "Should have 4 scripts with order 1 across different scopes"
+    );
+
+    // Verify they are in different scopes
+    let scopes_with_order_1: std::collections::HashSet<_> =
+        order_1_scripts.iter().map(|s| s.scope).collect();
+    assert_eq!(
+        scopes_with_order_1.len(),
+        4,
+        "Order 1 should be used in 4 different scopes"
     );
 }
