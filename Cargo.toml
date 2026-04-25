@@ -1,6 +1,6 @@
 [package]
 name = "migs"
-version = "0.1.7"
+version = "0.1.8"
 edition = "2024"
 description = "A SQL migration script collection library with compile-time registration"
 license = "LicenseRef-NC-AE"
@@ -8,7 +8,7 @@ homepage = "https://fig.silenlocatelli.ch/silen/migs"
 repository = "https://fig.silenlocatelli.ch/silen/migs"
 
 [dependencies]
-migs-macro = { path = "migs-macro", version = "0.1.7" }
+migs-macro = { path = "migs-macro", version = "0.1.8" }
 inventory = "0.3"
 
 [dev-dependencies]

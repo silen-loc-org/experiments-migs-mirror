@@ -2,9 +2,6 @@ use proc_macro::TokenStream;
 use proc_macro2::Span;
 use quote::quote;
 use std::collections::HashSet;
-use std::fs::{File, OpenOptions};
-use std::io::{Read, Write};
-use std::path::PathBuf;
 use std::sync::Mutex;
 use syn::{parse::Parse, parse::ParseStream, LitInt, LitStr, Token};
 
@@ -87,27 +84,9 @@ fn check_duplicate_order(scope: &str, order: u32) -> Result<(), String> {
     let mut registry = ORDER_REGISTRY.lock().unwrap();
 
     if registry.is_none() {
-        // Initialize from file if it exists
-        let mut new_registry = HashSet::new();
-
-        if let Ok(out_dir) = std::env::var("OUT_DIR") {
-            let path = PathBuf::from(out_dir).join("migs_orders.txt");
-            if let Ok(mut file) = File::open(&path) {
-                let mut contents = String::new();
-                if file.read_to_string(&mut contents).is_ok() {
-                    for line in contents.lines() {
-                        let parts: Vec<&str> = line.splitn(2, ':').collect();
-                        if parts.len() == 2 {
-                            if let Ok(o) = parts[1].parse::<u32>() {
-                                new_registry.insert((parts[0].to_string(), o));
-                            }
-                        }
-                    }
-                }
-            }
-        }
-
-        *registry = Some(new_registry);
+        // Start with empty registry for each compilation session
+        // Don't persist across builds to avoid stale data issues
+        *registry = Some(HashSet::new());
     }
 
     let reg = registry.as_mut().unwrap();
@@ -121,15 +100,7 @@ fn check_duplicate_order(scope: &str, order: u32) -> Result<(), String> {
     }
 
     // Add to registry
-    reg.insert(key.clone());
-
-    // Write to file for persistence across invocations
-    if let Ok(out_dir) = std::env::var("OUT_DIR") {
-        let path = PathBuf::from(out_dir).join("migs_orders.txt");
-        if let Ok(mut file) = OpenOptions::new().create(true).append(true).open(&path) {
-            let _ = writeln!(file, "{}:{}", scope, order);
-        }
-    }
+    reg.insert(key);
 
     Ok(())
 }
